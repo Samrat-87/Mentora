@@ -1,7 +1,7 @@
 import { FlatList, Image, Text, TouchableOpacity, View,Pressable } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import React, { useEffect, useState } from 'react'
-import { getCourseList } from '../../services'
+import { getCourseList } from '../../../services'
 import SubHeading from '../subheading'
 import CourseItem from './courseitem'
 import { useRouter } from 'expo-router'
