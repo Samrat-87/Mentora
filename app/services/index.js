@@ -41,3 +41,28 @@ export const getCourseList = async (level) =>{
    const result = await request(MASTER_URL, query)
     return result;
 }
+
+const CREATE_ENROLLMENT = gql`
+  mutation EnrollCourse(
+    $courseId: ID!
+    $userEmail: String!
+  ) {
+    createUserEnrolledCourse(
+      data: {
+        courseId: $courseId
+        userEmail: $userEmail
+        course: {
+          connect: { id: $courseId }
+        }
+      }
+    ) {
+      id
+      courseId
+      userEmail
+      course {
+        id
+        name
+      }
+    }
+  }
+`;
