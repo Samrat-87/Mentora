@@ -30,7 +30,13 @@ const CourseDetails = () => {
 
   return (
     <DetailsSection course={course} onBack={() => router.back()}>
-      <ChapterSection chapterList={course?.chapters ?? []} />
+      {({ isEnrolled, isChecking }) => (
+        <ChapterSection
+          chapterList={course?.chapters ?? []}
+          isEnrolled={isEnrolled}
+          isChecking={isChecking}
+        />
+      )}
     </DetailsSection>
   )
 }

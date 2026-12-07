@@ -122,12 +122,13 @@ const DetailsSection = ({
           return
         }
 
-        const enrolled = await checkEnrollment(
+        const enrollment = await checkEnrollment(
           course.id,
           userEmail
         )
 
         if (active && version === requestVersion.current) {
+          const enrolled = Boolean(enrollment)
           setIsEnrolled(enrolled)
           enrollmentCallback.current?.(enrolled)
         }

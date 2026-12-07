@@ -64,9 +64,18 @@ export const getCourseList = async (level) => {
           title
           id
           content {
+            id
             heading
             description {
               markdown
+              html
+              raw
+            }
+            output {
+              markdown
+              html
+              raw
+              text
             }
           }
         }
@@ -107,12 +116,11 @@ export const checkEnrollment = async (
   }
 
   const query = gql`
-    query CheckEnrollment(
+    query GetUserEnrolledCourse(
       $courseId: String!
       $userEmail: String!
     ) {
       userEnrolledCourses(
-        stage: PUBLISHED
         where: {
           courseId: $courseId
           userEmail: $userEmail
@@ -120,7 +128,9 @@ export const checkEnrollment = async (
       ) {
         id
         courseId
-        userEmail
+        completedChapter {
+          chapterId
+        }
       }
     }
   `
@@ -136,8 +146,12 @@ export const checkEnrollment = async (
       }
     )
 
-    const isEnrolled =
-      result.userEnrolledCourses.length > 0
+    const enrolledCourses =
+      Array.isArray(result?.userEnrolledCourses)
+        ? result.userEnrolledCourses
+        : []
+
+    const isEnrolled = enrolledCourses.length > 0
 
     console.log('[Hygraph] Already enrolled:', isEnrolled)
 
@@ -389,9 +403,18 @@ export const getUserEnrolledCourses = async (
             id
             title
             content {
+              id
               heading
               description {
                 markdown
+                html
+                raw
+              }
+              output {
+                markdown
+                html
+                raw
+                text
               }
             }
           }
